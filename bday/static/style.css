@@ -1,0 +1,106 @@
+body {
+    font-family: 'Patrick Hand', cursive; /* handwriting font */
+    background-color: #FFC0CB; /* soft baby pink */
+    margin: 0;
+    color: #333;
+    overflow-x: hidden; /* hide horizontal scroll */
+    overflow-y: auto; /* allow vertical scroll */
+    position: relative; /* for floating hearts/confetti */
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #333;
+    padding: 40px 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    max-width: 700px;
+    margin: 50px auto; /* center horizontally, give top/bottom space */
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.letter-content {
+    text-align: left; /* optional, makes long letters look like real letters */
+}
+
+/* Buttons */
+button {
+    padding: 18px 28px;
+    font-size: 18px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    background-color: #FFB6C1;
+    color: #fff;
+    margin: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 20px rgba(255, 182, 193, 0.8);
+}
+
+/* Typewriter text */
+.typewriter {
+    display: inline-block;
+    overflow: hidden;
+    border-right: .15em solid #FF69B4;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    animation: typing 3s steps(40, end), blink .5s step-end infinite alternate;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink {
+    50% { border-color: transparent }
+}
+
+/* Floating hearts and confetti stay the same */
+.heart, .confetti {
+    position: fixed; /* changed from absolute to fixed so they float over scroll */
+    font-size: 24px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.heart {
+    animation: floatUpCenter 5s linear infinite;
+}
+
+@keyframes floatUpCenter {
+    0% { transform: translateY(0) scale(0.8); opacity: 1; }
+    100% { transform: translateY(-400px) scale(1.2); opacity: 0; }
+}
+
+.confetti {
+    width: 10px;
+    height: 10px;
+    background-color: #FFD700;
+    animation: fallCenter 3s linear infinite;
+}
+
+@keyframes fallCenter {
+    0% { transform: translateY(-50px) rotate(0deg); }
+    100% { transform: translateY(-400px) rotate(360deg); }
+}
+
+/* Pulsing gift text */
+.pulse {
+    animation: pulse 1s infinite;
+    display: inline-block;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); color: #FF69B4; }
+    50% { transform: scale(1.2); color: #FFD700; }
+    100% { transform: scale(1); color: #FF69B4; }
+}

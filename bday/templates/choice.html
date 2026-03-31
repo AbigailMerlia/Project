@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Birthday Choices 💖</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Floating hearts and confetti -->
+    <div class="heart">💖</div>
+    <div class="heart">💖</div>
+    <div class="heart">💖</div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+
+    <div class="container">
+        <h1 style="font-family: 'Patrick Hand', cursive; color:#FF69B4;">Choose Your Surprise 🎁</h1>
+
+        <!-- Choice buttons -->
+        <div class="buttons">
+            <button onclick="window.location.href='/birthday'">Birthday Letter 💌</button>
+            <button onclick="window.location.href='/love'">Love Letter 💖</button>
+            <button onclick="window.location.href='/cake'">See the Cake 🎂</button>
+        </div>
+
+        
+        <div class="rickroll-link" style="margin-top:40px;">
+            <h2 style="font-family: 'Patrick Hand', cursive; color:#FF69B4;">And a little extra fun for you 😉</h2>
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank"
+               style="font-family: 'Patrick Hand', cursive; font-size:18px; color:#FF1493; text-decoration: none;">
+               Click here for a tiny surprise!
+            </a>
+        </div>
+    </div>
+</body>
+</html>

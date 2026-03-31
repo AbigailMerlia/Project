@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday Jakob! 🎉</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1 id="birthdayText" class="typewriter"></h1>
+        <div class="buttons" style="display:none;">
+            <button onclick="startAdventure()">Start the Adventure 💖</button>
+        </div>
+        <p style="margin-top: 20px; font-size: 18px;">A birthday gift from Abigail to her dearest Jakob 💌</p>
+    </div>
+
+    <script>
+        const text = "🎉 Happy Birthday, My Love Jakob! 🎉";
+        let i = 0;
+        const el = document.getElementById("birthdayText");
+
+        function typeText() {
+            if (i < text.length) {
+                el.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeText, 100);
+            } else {
+                document.querySelector('.buttons').style.display = 'block';
+                spawnHearts();
+            }
+        }
+
+        function startAdventure() {
+            window.location.href = "/choice";
+        }
+
+        function spawnHearts() {
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (15 + Math.random() * 30) + 'px';
+                heart.textContent = '💖';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 7000);
+            }
+        }
+
+        typeText();
+    </script>
+</body>
+</html>
